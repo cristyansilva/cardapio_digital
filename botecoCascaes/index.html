@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boteco Cascaes | Acesso Rápido</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-black: #09090B;
+            --card-surface: #121215;
+            --logo-yellow: #FACC15;
+            --logo-yellow-deep: #EAB308;
+            --logo-red: #DC2626;
+            --logo-red-dark: #991B1B;
+            --wing-blue: #7FA1B3;
+            --whatsapp: #25D366;
+            --whatsapp-dark: #16A34A;
+            --text-main: #FAFAFA;
+            --text-muted: #A1A1AA;
+            --border-subtle: rgba(250, 204, 21, 0.22);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.12) 0%, transparent 48%),
+                radial-gradient(circle at 85% 90%, rgba(220, 38, 38, 0.1) 0%, transparent 45%);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 415px;
+            background: var(--card-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 28px;
+            padding: 24px 22px 24px;
+            text-align: center;
+            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.75);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-box {
+            width: 100%;
+            max-width: 290px;
+            margin: 0 auto 14px;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-box img {
+            width: 100%;
+            max-height: 230px;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.65));
+        }
+
+        .subtitle {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-bottom: 20px;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 15px 18px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.98rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn i {
+            font-size: 1.15rem;
+        }
+
+        /* Cardápio Digital em destaque amarelo da logo */
+        .btn-menu {
+            background: linear-gradient(135deg, var(--logo-yellow), var(--logo-yellow-deep));
+            color: #111111;
+            font-weight: 800;
+            box-shadow: 0 8px 22px rgba(250, 204, 21, 0.22);
+        }
+
+        .btn-menu:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(250, 204, 21, 0.32);
+        }
+
+        /* WhatsApp */
+        .btn-whatsapp {
+            background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
+            color: #07170C;
+            font-weight: 800;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Instagram com detalhe azul-acinzentado da asa do jacaré */
+        .btn-instagram {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            border: 1px solid rgba(127, 161, 179, 0.35);
+        }
+
+        .btn-instagram:hover {
+            background: rgba(127, 161, 179, 0.12);
+            border-color: var(--wing-blue);
+            transform: translateY(-2px);
+        }
+
+        .btn-instagram i {
+            color: var(--wing-blue);
+        }
+
+        /* Avaliação no Google com borda vermelha da logo */
+        .btn-review {
+            background: rgba(220, 38, 38, 0.14);
+            color: #FCA5A5;
+            border: 1px solid rgba(220, 38, 38, 0.45);
+        }
+
+        .btn-review:hover {
+            background: rgba(220, 38, 38, 0.24);
+            border-color: var(--logo-red);
+            transform: translateY(-2px);
+        }
+
+        .btn-review i {
+            color: var(--logo-yellow);
+        }
+
+        footer {
+            margin-top: 22px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <div class="logo-box">
+            <img id="brandLogo" src="LOGO%20FINAL%20COLORIDA%20(2).jpg" alt="Boteco Cascaes">
+        </div>
+
+        <p class="subtitle">Toque no que você procura agora:</p>
+
+        <div class="links">
+            <a href="https://cardapiodigital.origetech.com.br/botecocascaes/index.php"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-menu">
+                <i class="fa-solid fa-utensils"></i>
+                Cardápio Digital
+            </a>
+
+            <a href="https://wa.me/554888681982"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i>
+                WhatsApp
+            </a>
+
+            <a href="https://www.instagram.com/botecocascaes?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw=="
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-instagram">
+                <i class="fa-brands fa-instagram"></i>
+                Instagram
+            </a>
+
+            <a href="https://search.google.com/local/writereview?placeid=ChIJB9bt-TE5J5UR5AbpBXDes7g"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-review">
+                <i class="fa-solid fa-star"></i>
+                Avaliação no Google
+            </a>
+        </div>
+
+        <footer>
+            Boteco Cascaes · @botecocascaes
+        </footer>
+    </main>
+
+    <script>
+        // Caso você renomeie o arquivo no GitHub para "logo.jpg" ou "logo-cascaes.jpg", tenta como alternativa
+        const logoImg = document.getElementById("brandLogo");
+        const fallbacks = ["logo-cascaes.jpg", "logo.jpg"];
+        let fallbackIdx = 0;
+
+        logoImg.addEventListener("error", () => {
+            if (fallbackIdx < fallbacks.length) {
+                logoImg.src = fallbacks[fallbackIdx++];
+            }
+        });
+    </script>
+</body>
+</html>
