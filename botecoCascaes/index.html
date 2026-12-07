@@ -6,22 +6,24 @@
     <title>Boteco Cascaes | Acesso Rápido</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --bg-black: #09090B;
-            --card-surface: #121215;
+            --bg-white: #FFFFFF;
+            --bg-soft: #F8FAFC;
+            --card-bg: #FFFFFF;
             --logo-yellow: #FACC15;
             --logo-yellow-deep: #EAB308;
             --logo-red: #DC2626;
-            --logo-red-dark: #991B1B;
-            --wing-blue: #7FA1B3;
+            --logo-red-soft: #FEF2F2;
+            --wing-blue: #4B748A;
+            --wing-blue-soft: #F0F7FA;
             --whatsapp: #25D366;
             --whatsapp-dark: #16A34A;
-            --text-main: #FAFAFA;
-            --text-muted: #A1A1AA;
-            --border-subtle: rgba(250, 204, 21, 0.22);
+            --text-main: #111827;
+            --text-muted: #4B5563;
+            --border-light: #E5E7EB;
         }
 
         * {
@@ -31,10 +33,10 @@
         }
 
         body {
-            background-color: var(--bg-black);
+            background-color: var(--bg-white);
             background-image:
-                radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.12) 0%, transparent 48%),
-                radial-gradient(circle at 85% 90%, rgba(220, 38, 38, 0.1) 0%, transparent 45%);
+                radial-gradient(circle at 15% 10%, rgba(250, 204, 21, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 85% 90%, rgba(220, 38, 38, 0.08) 0%, transparent 45%);
             color: var(--text-main);
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             min-height: 100vh;
@@ -47,36 +49,62 @@
         .container {
             width: 100%;
             max-width: 415px;
-            background: var(--card-surface);
-            border: 1px solid var(--border-subtle);
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
             border-radius: 28px;
             padding: 24px 22px 24px;
             text-align: center;
-            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.75);
-            animation: fadeIn 0.4s ease-out;
+            box-shadow: 0 18px 42px rgba(17, 24, 39, 0.08);
+            animation: fadeIn 0.35s ease-out;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .logo-box {
             width: 100%;
-            max-width: 290px;
+            max-width: 270px;
             margin: 0 auto 14px;
-            padding: 4px;
+            padding: 8px;
+            border-radius: 22px;
+            background: #09090B;
             display: flex;
             align-items: center;
             justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 10px 24px rgba(17, 24, 39, 0.14);
         }
 
         .logo-box img {
             width: 100%;
-            max-height: 230px;
+            max-height: 200px;
             object-fit: contain;
             display: block;
-            filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.65));
+        }
+
+        .logo-fallback {
+            display: none;
+            width: 100%;
+            padding: 20px 12px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--logo-yellow);
+            line-height: 1.2;
+        }
+
+        .logo-box.is-missing {
+            background: #111827;
+        }
+
+        .logo-box.is-missing img {
+            display: none;
+        }
+
+        .logo-box.is-missing .logo-fallback {
+            display: block;
         }
 
         .subtitle {
@@ -110,41 +138,38 @@
             font-size: 1.15rem;
         }
 
-        /* Cardápio Digital em destaque amarelo da logo */
         .btn-menu {
             background: linear-gradient(135deg, var(--logo-yellow), var(--logo-yellow-deep));
-            color: #111111;
+            color: #111827;
             font-weight: 800;
-            box-shadow: 0 8px 22px rgba(250, 204, 21, 0.22);
+            box-shadow: 0 8px 18px rgba(234, 179, 8, 0.25);
         }
 
         .btn-menu:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 26px rgba(250, 204, 21, 0.32);
+            box-shadow: 0 12px 22px rgba(234, 179, 8, 0.35);
         }
 
-        /* WhatsApp */
         .btn-whatsapp {
             background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
-            color: #07170C;
+            color: #FFFFFF;
             font-weight: 800;
-            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.2);
+            box-shadow: 0 8px 18px rgba(22, 163, 74, 0.22);
         }
 
         .btn-whatsapp:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(37, 211, 102, 0.3);
+            box-shadow: 0 12px 22px rgba(22, 163, 74, 0.3);
         }
 
-        /* Instagram com detalhe azul-acinzentado da asa do jacaré */
         .btn-instagram {
-            background: rgba(255, 255, 255, 0.04);
+            background: var(--wing-blue-soft);
             color: var(--text-main);
-            border: 1px solid rgba(127, 161, 179, 0.35);
+            border: 1.5px solid #CFE3EE;
         }
 
         .btn-instagram:hover {
-            background: rgba(127, 161, 179, 0.12);
+            background: #E2F0F7;
             border-color: var(--wing-blue);
             transform: translateY(-2px);
         }
@@ -153,27 +178,26 @@
             color: var(--wing-blue);
         }
 
-        /* Avaliação no Google com borda vermelha da logo */
         .btn-review {
-            background: rgba(220, 38, 38, 0.14);
-            color: #FCA5A5;
-            border: 1px solid rgba(220, 38, 38, 0.45);
+            background: var(--logo-red-soft);
+            color: #991B1B;
+            border: 1.5px solid #FECACA;
         }
 
         .btn-review:hover {
-            background: rgba(220, 38, 38, 0.24);
+            background: #FEE2E2;
             border-color: var(--logo-red);
             transform: translateY(-2px);
         }
 
         .btn-review i {
-            color: var(--logo-yellow);
+            color: var(--logo-red);
         }
 
         footer {
             margin-top: 22px;
             padding-top: 14px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid var(--border-light);
             font-size: 0.76rem;
             color: var(--text-muted);
         }
@@ -182,8 +206,9 @@
 <body>
 
     <main class="container">
-        <div class="logo-box">
-            <img id="brandLogo" src="LOGO%20FINAL%20COLORIDA%20(2).jpg" alt="Boteco Cascaes">
+        <div class="logo-box" id="logoBox">
+            <img id="brandLogo" src="logo-cascaes.jpg" alt="Boteco Cascaes">
+            <div class="logo-fallback">Boteco Cascaes</div>
         </div>
 
         <p class="subtitle">Toque no que você procura agora:</p>
@@ -228,14 +253,22 @@
     </main>
 
     <script>
-        // Caso você renomeie o arquivo no GitHub para "logo.jpg" ou "logo-cascaes.jpg", tenta como alternativa
+        const logoBox = document.getElementById("logoBox");
         const logoImg = document.getElementById("brandLogo");
-        const fallbacks = ["logo-cascaes.jpg", "logo.jpg"];
-        let fallbackIdx = 0;
+        const candidates = [
+            "logo-cascaes.jpg",
+            "LOGO%20FINAL%20COLORIDA%20(2).jpg",
+            "logo.jpg",
+            "logo.png"
+        ];
+        let idx = 0;
 
         logoImg.addEventListener("error", () => {
-            if (fallbackIdx < fallbacks.length) {
-                logoImg.src = fallbacks[fallbackIdx++];
+            idx += 1;
+            if (idx < candidates.length) {
+                logoImg.src = candidates[idx];
+            } else {
+                logoBox.classList.add("is-missing");
             }
         });
     </script>
